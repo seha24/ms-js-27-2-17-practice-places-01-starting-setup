@@ -65,11 +65,14 @@ class PlaceFinder {
       })
       .then((data) => {
         console.log(data);
-      });
+        const locationId = data.locId;
+        this.shareBtn.disabled = false;
+        const shareLinkInputElement = document.getElementById('share-link');
 
-    this.shareBtn.disabled = false;
-    const shareLinkInputElement = document.getElementById('share-link');
-    shareLinkInputElement.value = `${location.origin}/my-place?address=${encodeURIComponent(address)}&lat=${coordinates.lat}&lng=${coordinates.lng}`;
+        // shareLinkInputElement.value = `${location.origin}/my-place?address=${encodeURIComponent(address)}&lat=${coordinates.lat}&lng=${coordinates.lng}`;
+
+        shareLinkInputElement.value = `${location.origin}/my-place?location=${locationId}`;
+      });
   }
 
   async locateUserHandler() {
