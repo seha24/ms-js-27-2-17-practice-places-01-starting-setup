@@ -20,7 +20,22 @@ class LoadedPlace {
 const url = new URL(location.href);
 const queryParams = url.searchParams;
 
-const coords = { lat: +queryParams.get('lat'), lng: parseFloat(queryParams.get('lng')) }; // the + is for the conversion 'from' the string
-const address = queryParams.get('address');
+// const coords = { lat: +queryParams.get('lat'), lng: parseFloat(queryParams.get('lng')) }; // the + is for the conversion 'from' the string
+// const address = queryParams.get('address');
 
-new LoadedPlace(coords, address);
+const locId = queryParams.get('location');
+fetch('http://localhost:3000/location/' + locId)
+  .then((response) => {
+    if (response.status === 404) {
+      throw Error('could not find location');
+    }
+    return response.json();
+  })
+  .then((data) => {
+    console.log(data);
+
+    new LoadedPlace(data.coordinates, data.address);
+  })
+  .catch((err) => {
+    alert(err.message);
+  });
