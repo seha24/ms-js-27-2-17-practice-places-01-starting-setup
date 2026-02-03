@@ -22,6 +22,7 @@ const queryParams = url.searchParams;
 
 // const coords = { lat: +queryParams.get('lat'), lng: parseFloat(queryParams.get('lng')) }; // the + is for the conversion 'from' the string
 // const address = queryParams.get('address');
+//
 
 const locId = queryParams.get('location');
 fetch('http://localhost:3000/location/' + locId)
